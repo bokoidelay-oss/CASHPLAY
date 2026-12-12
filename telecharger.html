@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A34F0"><title>Télécharger CASHPLAY</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<section class="ecran actif" style="padding:0">
+  <div class="hero"><img src="images/logo.svg" alt="CASHPLAY"><h1>CASHPLAY</h1><p>Téléchargez l'application officielle</p></div>
+  <div class="feuille-auth">
+    <a id="dl" class="btn" style="display:block;text-align:center;text-decoration:none;color:#fff" href="#">Télécharger pour Android</a>
+    <p class="petit" id="info" style="text-align:center;margin-top:10px"></p>
+    <h2>Comment l'installer</h2>
+    <div class="etapes">
+      <div class="etape"><span class="n">1</span><div><b>Téléchargez le fichier</b><span class="petit">Touchez le bouton ci-dessus.</span></div></div>
+      <div class="etape"><span class="n">2</span><div><b>Ouvrez-le</b><span class="petit">Touchez « Ouvrir » dans la notification de téléchargement.</span></div></div>
+      <div class="etape"><span class="n">3</span><div><b>Autorisez l'installation</b><span class="petit">Si Android le demande, activez « Autoriser depuis cette source », puis revenez en arrière.</span></div></div>
+      <div class="etape"><span class="n">4</span><div><b>Ouvrez CASHPLAY</b><span class="petit">L'icône est sur votre écran d'accueil.</span></div></div>
+    </div>
+    <p class="petit" style="margin-top:16px"><b>iPhone :</b> ouvrez le site dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p>
+    <a class="btn clair" style="display:block;text-align:center;text-decoration:none" href="/">Continuer sur le site</a>
+  </div>
+  <p class="petit licence">18+ · Jouez avec modération</p>
+</section>
+<script src="config.js"></script>
+<script>
+  var b = document.getElementById('dl');
+  if (CONFIG.apk) b.href = CONFIG.apk;
+  else { b.style.display = 'none'; document.getElementById('info').textContent = "Le fichier d'installation sera bientôt disponible. En attendant, utilisez le site : menu ⋮ du navigateur, puis « Installer l'application »." }
+</script>
+</body></html>
