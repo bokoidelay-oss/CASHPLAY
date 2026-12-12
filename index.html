@@ -74,7 +74,7 @@
   < div  class = "feuille-auth" >
         (false)"  (true)"
     < form  id = "f-connexion"  onsubmit = "return connexion(event)" >
-      <label> Numéro de téléphone </label> < div class = " tel" > < span class = "pref" > 🇧🇫 +226 </span> < input id = "c-tel" inputmode = " numeric " maxlength = " 11 " placeholder = " 70 00 00 00" autocomplete = " off" required > </div>        
+      <label> Numéro de téléphone </label> < div class = " tel" > < span class = "pref" >  +226 </span> < input id = "c-tel" inputmode = " numeric " maxlength = " 11 " placeholder = " 70 00 00 00" autocomplete = " off" required > </div>        
       < div  class = "erreur"  id = "c-err" > </ div >
       < button  class = " btn " > Continuer </button>
     </form>​​
@@ -84,7 +84,7 @@
       < label > Nom d'utilisateur </ label > < input  id = "i-user"  maxlength = "20"  autocapitalize = "none"  autocomplete = "off"  oninput = "verifUser()"  placeholder = "ex : aminata_22"  required >
       < div  class = " etat-user"  id = "i - user-etat" > </div>
       <label> Date de naissance (18 ans minimum) </label> < input id = "i- naiss " type = " date " required >   
-      <label> Numéro de téléphone </label> < div class = " tel" > < span class = "pref" >🇧🇫 +226</span><input id= " i - tel " inputmode = " numeric " maxlength = " 11 " placeholder = " 70 00 00 00" autocomplete = "off" required > </div>        
+      <label> Numéro de téléphone </label> < div class = " tel" > < span class = "pref" > +226</span><input id= " i - tel " inputmode = " numeric " maxlength = " 11 " placeholder = " 70 00 00 00" autocomplete = "off" required > </div>        
       < label  class = "cond" > < input  type = "checkbox"  id = "i-cgu" > < span > J'ai 18 ans ou plus et j'accepte les < a  href = "#"  onclick = " ouvrir('m-cgu');return false" > conditions d'utilisation </ a > . </ span > </ étiquette >('m-cgu');return false"
       < div  class = "erreur"  id = "i-err" > </ div >
       < button  class = " btn " > Continuer </button>
