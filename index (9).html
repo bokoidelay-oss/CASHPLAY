@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'self' https:; manifest-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta name="theme-color" content="#0A34F0">
+<meta name="description" content="CASHPLAY : tickets à gratter virtuels. Rechargez, grattez et tentez de gagner. Réservé aux plus de 18 ans.">
+<!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, Telegram, X…). Si tu changes de domaine, remplace cashplay.pages.dev ci-dessous. Pour forcer les réseaux à relire l'image : change ?v=1 en ?v=2 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CASHPLAY">
+<meta property="og:title" content="CASHPLAY — Tickets à gratter">
+<meta property="og:description" content="Rejoins-moi sur CASHPLAY : rechargez, grattez et tentez de gagner. Réservé aux plus de 18 ans.">
+<meta property="og:url" content="https://cashplay.pages.dev/">
+<meta property="og:image" content="https://cashplay.pages.dev/images/partage.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CASHPLAY — Tickets à gratter">
+<meta name="twitter:image" content="https://cashplay.pages.dev/images/partage.png?v=2">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>CASHPLAY</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pin.css">
+</head>
+<body>
+
+<div id="chargement"><i class="bulle b1"></i><i class="bulle b2"></i><i class="bulle b3"></i><i class="bulle b4"></i><div class="logo-sp"><img src="images/logo.svg" alt="CASHPLAY"></div></div>
+
+<!-- ============ ICÔNES ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-accueil" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 01-2 2h-4v-7H9v7H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h13v4"/><path d="M3 7v11a2 2 0 002 2h15a1 1 0 001-1v-9a1 1 0 00-1-1H5a2 2 0 01-2-2z"/><circle cx="17" cy="14" r="1.2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></symbol>
+<symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-oeil-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s4 7 10 7a9.5 9.5 0 004.2-1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-moins" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-entrant" viewBox="0 0 24 24"><path d="M17 7L7 17M17 17H7V7"/></symbol>
+<symbol id="i-sortant" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol>
+<symbol id="i-amis" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M17 4.5a3.5 3.5 0 010 7M19 14.5c2 .7 3 2.2 3 5.5"/></symbol>
+<symbol id="i-partage" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+<symbol id="i-copie" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+<symbol id="i-cadeau" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M8 8a2.5 2.5 0 010-5c2 0 4 2 4 5M16 8a2.5 2.5 0 000-5c-2 0-4 2-4 5"/></symbol>
+<symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-chariot" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a1.5 1.5 0 001.5 1.2h8.7a1.5 1.5 0 001.5-1.1L21 7H6"/></symbol>
+<symbol id="i-poubelle" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+<symbol id="i-envoyer" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-fleche-d" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-bonnet" viewBox="0 0 120 100"><path d="M14 78C12 38 44 8 86 14c10 2 18 9 22 19-12-6-27-4-37 6-11 11-15 25-13 39z" fill="#E5322D"/><path d="M86 14c10 2 18 9 22 19-5-2-10-3-15-3-4-9-7-14-7-16z" fill="#C61F1B"/><rect x="5" y="70" width="100" height="23" rx="11.5" fill="#fff"/><circle cx="108" cy="25" r="11" fill="#fff"/></symbol>
+<symbol id="i-sapin" viewBox="0 0 60 80"><rect x="26" y="68" width="8" height="10" rx="2" fill="#7a4a21"/><path d="M30 6l20 24H10z" fill="#1f8f4e"/><path d="M30 22l24 26H6z" fill="#1a7a43"/><path d="M30 40l28 30H2z" fill="#15683a"/><circle cx="24" cy="36" r="2.6" fill="#ff4d4d"/><circle cx="38" cy="52" r="2.6" fill="#ffd23f"/><circle cx="20" cy="62" r="2.6" fill="#5b8cff"/><circle cx="42" cy="64" r="2.6" fill="#ff4d4d"/><path d="M30 0l2.2 5.4 5.8.4-4.4 3.8 1.4 5.6L30 12l-5 3.2 1.4-5.6-4.4-3.8 5.8-.4z" fill="#ffd23f"/></symbol>
+<symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-or-embleme" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="gor1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".35" stop-color="#F6D365"/><stop offset=".7" stop-color="#C79A1C"/><stop offset="1" stop-color="#7A5200"/></linearGradient>
+<linearGradient id="gor2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".5" stop-color="#E9BE46"/><stop offset="1" stop-color="#8A5A00"/></linearGradient>
+<radialGradient id="gor3" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#FFFBE3"/><stop offset=".45" stop-color="#F8D96A"/><stop offset="1" stop-color="#B07A08"/></radialGradient>
+<linearGradient id="gor4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M21 46L13 62l9-4 5 6 5-17z" fill="#B3261E"/><path d="M43 46l8 16-9-4-5 6-5-17z" fill="#D93B30"/>
+<polygon points="32.0,1.0 37.6,5.4 44.6,3.9 47.7,10.3 54.7,11.9 54.7,19.1 60.3,23.5 57.2,30.0 60.3,36.5 54.7,40.9 54.7,48.1 47.7,49.7 44.6,56.1 37.6,54.6 32.0,59.0 26.4,54.6 19.4,56.1 16.3,49.7 9.3,48.1 9.3,40.9 3.7,36.5 6.8,30.0 3.7,23.5 9.3,19.1 9.3,11.9 16.3,10.3 19.4,3.9 26.4,5.4" fill="url(#gor1)"/>
+<circle cx="32" cy="30" r="22" fill="url(#gor2)"/>
+<circle cx="32" cy="30" r="19.5" fill="url(#gor3)"/>
+<circle cx="32" cy="30" r="19.5" fill="none" stroke="#FFF8D2" stroke-opacity=".7" stroke-width="1"/>
+<polygon points="32.0,18.0 35.1,26.3 43.9,26.6 36.9,32.1 39.3,40.6 32.0,35.7 24.7,40.6 27.1,32.1 20.1,26.6 28.9,26.3" fill="#8A5A00" fill-opacity=".45" transform="translate(.8 1.2)"/>
+<polygon points="32.0,18.0 35.1,26.3 43.9,26.6 36.9,32.1 39.3,40.6 32.0,35.7 24.7,40.6 27.1,32.1 20.1,26.6 28.9,26.3" fill="url(#gor1)" stroke="#FFF6C8" stroke-width=".8" stroke-linejoin="round"/>
+<ellipse cx="25" cy="17" rx="11" ry="5.5" fill="url(#gor4)" transform="rotate(-24 25 17)"/>
+</symbol>
+<symbol id="i-wa3d" viewBox="0 0 64 64">
+<defs>
+<radialGradient id="wag1" cx=".3" cy=".22" r=".95"><stop offset="0" stop-color="#8CFFAE"/><stop offset=".4" stop-color="#25D366"/><stop offset="1" stop-color="#0B6B5C"/></radialGradient>
+<linearGradient id="wag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wag3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D4F7E3"/></linearGradient>
+<linearGradient id="wag4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient>
+</defs>
+<ellipse cx="32" cy="59" rx="19" ry="3.6" fill="#00281E" fill-opacity=".38"/>
+<circle cx="32" cy="31" r="29" fill="#FFFFFF"/>
+<circle cx="32" cy="31" r="29" fill="none" stroke="#0B6B5C" stroke-opacity=".25" stroke-width="1"/>
+<circle cx="32" cy="32.2" r="25.6" fill="#0A5E50"/>
+<circle cx="32" cy="31" r="25.6" fill="url(#wag1)"/>
+<circle cx="32" cy="31" r="25.6" fill="none" stroke="url(#wag4)" stroke-width="1.2" stroke-opacity=".7"/>
+<use href="#i-whatsapp" x="15" y="14.8" width="34" height="34" fill="#04382D" fill-opacity=".35"/>
+<use href="#i-whatsapp" x="15" y="13.6" width="34" height="34" fill="url(#wag3)"/>
+<ellipse cx="25.5" cy="16.5" rx="14" ry="7" fill="url(#wag2)" fill-opacity=".55" transform="rotate(-22 25.5 16.5)"/>
+</symbol>
+</defs></svg>
+
+<div class="toast" id="toast"></div>
+<div class="palette" id="palette"></div>
+<div id="maintenance"><div class="maint-c"><img src="images/logo.svg" alt=""><h1>Maintenance en cours</h1><p id="maint-msg"></p><button class="btn" onclick="location.reload()">Réessayer</button></div></div>
+
+<!-- ============ PAGE D'INSTALLATION (ignorable) ============ -->
+<section id="intro">
+  <button class="ignorer" onclick="fermerIntro()">Ignorer</button>
+  <div class="scene">
+    <svg class="trace" viewBox="0 0 260 230">
+      <mask id="mk" maskUnits="userSpaceOnUse" x="-60" y="-40" width="380" height="320"><path class="masque" pathLength="1" d="M130 0V30C130 30 200 40 195 85C190 125 110 125 105 88C100 52 165 55 170 95C175 135 140 150 130 170V196"/></mask>
+      <path class="fil" mask="url(#mk)" d="M130 0V30C130 30 200 40 195 85C190 125 110 125 105 88C100 52 165 55 170 95C175 135 140 150 130 170V196"/>
+      <path class="pointe" d="M122 188L130 199L138 188"/>
+    </svg>
+    <div class="carre-dl"><svg class="i"><use href="#i-telecharger"/></svg></div>
+  </div>
+  <button class="store" onclick="installerAndroid()"><b>Télécharger sur Android</b><span class="pl"><svg viewBox="0 0 24 24"><path d="M6.5 9.4h11v7.3a1.3 1.3 0 01-1.3 1.3h-.9v2.5a1.1 1.1 0 01-2.2 0V18h-1.2v2.5a1.1 1.1 0 01-2.2 0V18h-.9a1.3 1.3 0 01-1.3-1.3z"/><path d="M6.4 8.5a5.6 5.6 0 0111.2 0z"/><rect x="3.2" y="9.4" width="2.2" height="6.2" rx="1.1"/><rect x="18.6" y="9.4" width="2.2" height="6.2" rx="1.1"/><path d="M8.3 3.6l1.3 1.9M15.7 3.6l-1.3 1.9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="9.5" cy="6.5" r=".65" fill="#fff"/><circle cx="14.5" cy="6.5" r=".65" fill="#fff"/></svg>ANDROID</span></button>
+  <button class="store" onclick="installerIOS()"><b>Télécharger sur IOS</b><span class="pl"><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>IOS</span></button>
+</section>
+
+<!-- ============ CONNEXION / INSCRIPTION ============ -->
+<section class="ecran" id="auth">
+  <div class="hero"><i class="p" style="left:12%;bottom:10px"></i><i class="p" style="left:38%;bottom:0;animation-delay:2s"></i><i class="p" style="left:64%;bottom:14px;animation-delay:4s"></i><i class="p" style="left:86%;bottom:4px;animation-delay:6s"></i><img src="images/logo.svg" alt="CASHPLAY"><h1>CASHPLAY</h1><p>Grattez, tentez votre chance.</p></div>
+  <div class="feuille-auth">
+    <div class="seg"><button id="seg-c" class="on" onclick="basculer(false)">Connexion</button><button id="seg-i" onclick="basculer(true)">Inscription</button></div>
+    <form id="f-connexion" onsubmit="return connexion(event)">
+      <label>Numéro de téléphone</label><div class="tel"><span class="pref">🇧🇫 +226</span><input id="c-tel" inputmode="numeric" maxlength="11" placeholder="70 00 00 00" autocomplete="off" required></div>
+      <div class="erreur" id="c-err"></div>
+      <button class="btn">Continuer</button>
+    </form>
+    <form id="f-inscription" style="display:none" onsubmit="return inscription(event)">
+      <label>Nom</label><input id="i-nom" required>
+      <label>Prénom</label><input id="i-prenom" required>
+      <label>Nom d'utilisateur</label><input id="i-user" maxlength="20" autocapitalize="none" autocomplete="off" oninput="verifUser()" placeholder="ex : aminata_22" required>
+      <div class="etat-user" id="i-user-etat"></div>
+      <label>Date de naissance (18 ans minimum)</label><input id="i-naiss" type="date" required>
+      <label>Numéro de téléphone</label><div class="tel"><span class="pref">🇧🇫 +226</span><input id="i-tel" inputmode="numeric" maxlength="11" placeholder="70 00 00 00" autocomplete="off" required></div>
+      <label class="cond"><input type="checkbox" id="i-cgu"><span>J'ai 18 ans ou plus et j'accepte les <a href="#" onclick="ouvrir('m-cgu');return false">conditions d'utilisation</a>.</span></label>
+      <div class="erreur" id="i-err"></div>
+      <button class="btn">Continuer</button>
+    </form>
+  </div>
+  <p class="petit licence" id="t-licence"></p>
+  <p class="petit" id="diag-zone" style="display:none;text-align:center"><a href="#" onclick="diagnostic();return false">Test technique</a></p>
+  <pre id="diag" class="petit" style="white-space:pre-wrap;word-break:break-all;padding:8px 22px 24px;font-family:inherit"></pre>
+</section>
+
+<!-- ============ ACCUEIL ============ -->
+<section class="ecran" id="s-accueil">
+  <div class="entete" style="--n:0">
+    <div class="g"><span class="petit" id="a-salut"></span><b class="js-prenom"></b></div>
+    <button class="dl js-install-btn" onclick="ouvrirIntro()" aria-label="Télécharger l'application"><svg class="i"><use href="#i-telecharger"/></svg></button><button class="cloche" onclick="ouvrirNotifs()" aria-label="Notifications"><svg class="i"><use href="#i-cloche"/></svg><span class="nb-notif">0</span></button>
+  </div>
+  <div style="--n:1" class="solde-wrap"><img class="bonnet-solde deco-noel" src="images/bonnet-noel.png" alt="" width="104" height="76"><div class="solde">
+    <div class="haut"><div class="nom js-nom"></div><button class="oeil js-oeil" onclick="masquer()" aria-label="Masquer"><svg class="i"><use href="#i-oeil"/></svg></button></div>
+    <div><div class="lib">Solde</div><div class="mt js-solde">0 FCFA</div></div>
+    <div class="bas"><span></span><img src="images/infini-blanc.svg" alt="" class="mini-logo"></div>
+  </div></div>
+  <div class="bloc-actions" style="--n:2">
+    <button class="rap" onclick="ouvrirDepot()"><i><svg class="i"><use href="#i-entrant"/></svg></i>Recharger</button>
+    <button class="rap" onclick="ouvrirRetrait()"><i><svg class="i"><use href="#i-sortant"/></svg></i>Retirer</button>
+    <button class="rap" onclick="go('s-tickets')"><i><svg class="i"><use href="#i-ticket"/></svg></i>Tickets</button>
+    <button class="rap" onclick="partager()"><i><svg class="i"><use href="#i-amis"/></svg></i>Inviter</button>
+  </div>
+  <div class="bannieres" style="--n:3">
+    <div class="ban"><b>Rechargez dès <em class="dyn js-depot-min">700</em> FCFA et grattez tout de suite</b><span>Des tickets de 25 à 2 500 FCFA, des gains à retirer par Orange Money.</span></div>
+    <div class="ban"><b>Invitez vos amis, gagnez à chaque retrait</b><span>Recevez <em class="dyn js-pct">0,5</em> % de chaque retrait validé de vos filleuls.</span></div>
+    <div class="ban"><b>Chaque ticket vous rapporte quelque chose</b><span>Récupérez une partie de votre mise à chaque grattage, et tentez de gagner bien plus.</span></div>
+  </div>
+
+  <div id="sec-possedes" style="--n:4;display:none"><h2>Mes tickets à gratter <span class="petit"><span id="nb-poss">0</span></span></h2>
+  <div class="rail" id="possedes"></div></div>
+
+  <div class="rail" id="boutique-accueil" style="--n:5;margin-top:18px"></div>
+
+  <h2 style="--n:6">Parrainage</h2>
+  <div class="parr" style="--n:6">
+    <div class="ligne1"><div class="ic"><svg class="i"><use href="#i-cadeau"/></svg></div><div><b>Gagnez <em class="dyn js-pct">0,5</em> % sur les retraits de vos amis</b><div class="petit">Versé à chaque retrait validé d'un ami parrainé</div></div></div>
+    <div class="mini-stats"><div><b class="js-f-total">0</b>parrainés</div><div><b class="js-f-actifs">0</b>actifs</div><div><b class="js-f-bonus-n">0</b>FCFA gagnés</div></div>
+    <div class="lien"><span class="js-lien" style="flex:1"></span></div>
+    <div class="code"><button class="long" onclick="copierLien()"><svg class="i"><use href="#i-copie"/></svg><span>Copier le lien</span></button><button onclick="partager()" aria-label="Partager"><svg class="i"><use href="#i-partage"/></svg></button></div>
+    <button class="btn clair" onclick="ouvrirParrainage()">Voir mon parrainage en détail</button>
+  </div>
+
+  
+  <h2 style="--n:8">Comment ça marche</h2>
+  <div class="etapes" style="--n:8">
+    <div class="etape"><span class="n">1</span><div><b>Rechargez et choisissez vos tickets</b><span class="petit">De 25 à 2 500 FCFA, à votre rythme.</span></div></div>
+    <div class="etape"><span class="n">2</span><div><b>Grattez</b><span class="petit">Glissez le doigt sur la carte pour découvrir votre résultat.</span></div></div>
+    <div class="etape"><span class="n">3</span><div><b>Retirez vos gains</b><span class="petit">Par Orange Money.</span></div></div>
+  </div>
+
+
+  <button class="opp-btn" style="--n:10" onclick="ouvrir('m-opps')"><span class="opp-btn-i"><svg class="i"><use href="#i-etoile"/></svg></span><span class="opp-btn-t"><b>Voir les opportunités</b><small>Parrainage, bonus et chaîne WhatsApp</small></span><svg class="i opp-btn-f"><use href="#i-fleche-d"/></svg></button>
+</section>
+
+<!-- ============ TICKETS ============ -->
+<section class="ecran" id="s-tickets">
+  <div class="entete" style="--n:0"><button class="retour" onclick="retour()" aria-label="Retour"><svg class="i"><use href="#i-retour"/></svg></button><div class="g"><h1>Tickets</h1><div class="petit">Achetez, conservez, grattez.</div></div><button class="cloche" onclick="ouvrirChariot()" aria-label="Chariot"><svg class="i"><use href="#i-chariot"/></svg><span class="badge-c" id="badge-c">0</span></button><button class="cloche" onclick="ouvrirNotifs()" aria-label="Notifications"><svg class="i"><use href="#i-cloche"/></svg><span class="nb-notif">0</span></button></div>
+  <div id="sec-possedes2" style="--n:2;display:none"><h2>Mes tickets à gratter <span class="petit"><span id="nb-poss2">0</span></span></h2>
+  <div class="grille" id="possedes2"></div></div>
+  <h2 style="--n:3">Toute la gamme</h2>
+  <div class="grille" id="boutique" style="--n:3"></div>
+  <div class="orx" id="bloc-or" style="--n:4">
+    <div class="orx-carte">
+      <svg class="orx-embleme" viewBox="0 0 64 64"><use href="#i-or-embleme"/></svg>
+      <form class="orx-form" id="or-form" onsubmit="return validerOr(event)"><input id="or-code" placeholder="Code TICKET OR" autocomplete="off"><button class="btn or-btn">Valider</button></form>
+      <div class="orx-voile" id="or-voile"><svg class="i"><use href="#i-cadenas"/></svg><p>Cette fonctionnalité n'est pas encore disponible et sera bientôt débloquée.</p></div>
+    </div>
+    <div class="orx-regles" id="or-regles">
+      <b class="orx-t">TICKET OR : un ticket exclusif, deux fois par semaine</b>
+      <ul class="orx-cd" id="or-conditions">
+        <li id="cd-fil"><i></i><span>Parrainer <em class="dyn js-or-fil">30</em> personnes</span><em id="cd-fil-v"></em></li>
+        <li id="cd-dep"><i></i><span>Cumuler <em class="dyn js-or-rec">3 000</em> FCFA de recharges</span><em id="cd-dep-v"></em></li>
+        <li id="cd-sem"><i></i><span>Recharger au moins <em class="dyn js-depot-min">700</em> FCFA chaque semaine pour garder l'accès</span></li>
+      </ul>
+      <div class="orx-al" id="or-sanction" style="display:none"><b>Accès suspendu</b>Une semaine s'est écoulée sans recharge d'au moins <em class="dyn js-depot-min">700</em> FCFA. L'accès revient à la fin du compte à rebours.<div class="cpt" id="or-cpt">--</div><div class="barre-r"><i id="or-barre"></i></div></div>
+      <div class="orx-al jaune" id="or-chance" style="display:none"><b>Dernière chance</b>Un nouveau manquement vous fera perdre définitivement l'accès au TICKET OR.</div>
+      <div class="orx-al" id="or-perdu" style="display:none"><b>Accès terminé</b>Vous n'avez plus accès au TICKET OR.</div>
+      <div class="orx-al vert" id="or-ok" style="display:none"><b>Accès débloqué</b>Rechargez au moins <em class="dyn js-depot-min">700</em> FCFA chaque semaine pour le conserver.</div>
+      <p class="orx-note">Le code est publié chaque lundi et vendredi sur notre chaîne WhatsApp. Il n'est valable que ce jour-là, 24 h maximum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTEFEUILLE ============ -->
+<section class="ecran" id="s-portefeuille">
+  <div class="entete" style="--n:0"><button class="retour" onclick="retour()" aria-label="Retour"><svg class="i"><use href="#i-retour"/></svg></button><div class="g"><h1>Portefeuille</h1></div><button class="dl js-install-btn" onclick="ouvrirIntro()" aria-label="Télécharger l'application"><svg class="i"><use href="#i-telecharger"/></svg></button><button class="cloche" onclick="ouvrirNotifs()" aria-label="Notifications"><svg class="i"><use href="#i-cloche"/></svg><span class="nb-notif">0</span></button></div>
+  <div style="--n:1" class="solde-wrap"><img class="bonnet-solde deco-noel" src="images/bonnet-noel.png" alt="" width="104" height="76"><div class="solde">
+    <div class="haut"><div class="nom js-nom"></div><button class="oeil js-oeil" onclick="masquer()" aria-label="Masquer"><svg class="i"><use href="#i-oeil"/></svg></button></div>
+    <div><div class="lib">Solde</div><div class="mt js-solde">0 FCFA</div></div>
+    <div class="bas"><span></span><img src="images/infini-blanc.svg" alt="" class="mini-logo"></div>
+  </div></div>
+  <div class="actions" style="--n:2">
+    <button class="act main" onclick="go('s-tickets')"><i><svg class="i" style="width:34px;height:34px"><use href="#i-ticket"/></svg></i><span>ACHETER des Tickets</span></button>
+    <button class="act" onclick="masquer()"><i class="js-oeil"><svg class="i"><use href="#i-oeil"/></svg></i><span class="js-oeil-txt">Masquer le solde</span></button>
+  </div>
+  <button class="btn" style="--n:3" onclick="ouvrirDepot()">Recharger mon solde</button>
+  <button class="btn clair" style="--n:3" onclick="ouvrirRetrait()">Retrait d'argent</button>
+  <div id="sec-act-w" style="--n:5;display:none"><div class="tete-act"><h2>Activités récentes</h2><button class="lien-petit" id="btn-tout-hist" onclick="ouvrir('m-historique')">Tout l'historique</button></div>
+  <div class="carte" style="padding:6px 18px"><div id="activites"></div></div></div>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section class="ecran" id="s-profil">
+  <div class="entete" style="--n:0"><button class="retour" onclick="retour()" aria-label="Retour"><svg class="i"><use href="#i-retour"/></svg></button><div class="g"><h1>Profil</h1></div><button class="reglage" onclick="go('s-parametres')" aria-label="Paramètres"><svg viewBox="0 0 46 46"><path class="engr" fill="currentColor" fill-rule="evenodd" d="M19.02 6.99L20.20 2.19L25.80 2.19L26.98 6.99A16.5 16.5 0 0 1 31.51 8.86L35.74 6.31L39.69 10.26L37.14 14.49A16.5 16.5 0 0 1 39.01 19.02L43.81 20.20L43.81 25.80L39.01 26.98A16.5 16.5 0 0 1 37.14 31.51L39.69 35.74L35.74 39.69L31.51 37.14A16.5 16.5 0 0 1 26.98 39.01L25.80 43.81L20.20 43.81L19.02 39.01A16.5 16.5 0 0 1 14.49 37.14L10.26 39.69L6.31 35.74L8.86 31.51A16.5 16.5 0 0 1 6.99 26.98L2.19 25.80L2.19 20.20L6.99 19.02A16.5 16.5 0 0 1 8.86 14.49L6.31 10.26L10.26 6.31L14.49 8.86A16.5 16.5 0 0 1 19.02 6.99ZM16.8 23a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0Z"/><circle cx="23" cy="23" r="9.4" fill="none" stroke="var(--carte)" stroke-width="1.6" class="ctr"/></svg></button></div>
+  <div class="profil-tete" style="--n:1"><div class="grand-avatar js-ini"></div></div>
+  <div class="carte infos" style="--n:2">
+    <div class="li"><span>Nom complet</span><b class="js-nomcomplet"></b></div>
+    <div class="li"><span>Nom d'utilisateur</span><b id="pf-user"></b></div>
+    <div class="li"><span>Date de naissance</span><b id="pf-naiss"></b></div>
+    <div class="li"><span>Téléphone</span><b id="pf-tel"></b></div>
+    <div class="li"><span>Pays</span><b>Burkina Faso 🇧🇫</b></div>
+  </div>
+  <button class="rang" style="--n:3" onclick="ouvrirChat()"><span class="ic"><svg class="i"><use href="#i-chat"/></svg><i class="point2" id="chat-point"></i></span><span class="g"><b>Chat</b><span class="petit">Une question ? Écrivez-nous.</span></span><svg class="i"><use href="#i-fleche-d"/></svg></button>
+  <h2 style="--n:4">Mon lien de parrainage</h2>
+  <div class="parr" style="--n:4">
+    <div class="lien" style="margin-top:0"><span class="js-lien" style="flex:1"></span></div>
+    <div class="code"><button class="long" onclick="copierLien()"><svg class="i"><use href="#i-copie"/></svg><span>Copier le lien</span></button><button onclick="partager()" aria-label="Partager"><svg class="i"><use href="#i-partage"/></svg></button></div>
+  </div>
+  <button class="btn clair" style="--n:5" onclick="ouvrir('m-cgu')">Conditions d'utilisation</button>
+  <button class="btn danger" style="--n:5" onclick="deconnexion(this)">Se déconnecter</button>
+</section>
+
+<!-- ============ PARAMÈTRES ============ -->
+<section class="ecran" id="s-parametres">
+  <div class="entete" style="--n:0"><button class="retour" onclick="retour()" aria-label="Retour"><svg class="i"><use href="#i-retour"/></svg></button><div class="g"><h1>Paramètres</h1></div></div>
+  <h2 style="--n:1">Apparence</h2>
+  <div class="carte" style="--n:1"><select id="p-theme" onchange="theme(this.value)"><option value="clair">Clair</option><option value="sombre">Sombre</option></select></div>
+  <h2 style="--n:2">Changer le numéro</h2>
+  <div class="carte" style="--n:2"><div class="tel"><span class="pref">🇧🇫 +226</span><input id="p-newtel" inputmode="numeric" maxlength="11" placeholder="Nouveau numéro" autocomplete="off"></div><button class="btn clair" style="margin-top:0" onclick="changerTel(this)">Enregistrer le numéro</button></div>
+  <h2 style="--n:3">Informations à masquer</h2>
+  <div class="carte filtres" style="--n:3"><p class="petit" style="margin-bottom:6px">Cochées : masquées quand vous touchez l'œil « Masquer ». Décochées : toujours visibles.</p>
+    <label>Nom<input type="checkbox" data-f="nom" onchange="majFiltre(this)"></label>
+    <label>Prénom<input type="checkbox" data-f="prenom" onchange="majFiltre(this)"></label>
+    <label>Solde<input type="checkbox" data-f="solde" onchange="majFiltre(this)"></label>
+    <label>Numéro de téléphone<input type="checkbox" data-f="tel" onchange="majFiltre(this)"></label>
+    <label>Nom d'utilisateur<input type="checkbox" data-f="user" onchange="majFiltre(this)"></label>
+    <label>Date de naissance<input type="checkbox" data-f="naiss" onchange="majFiltre(this)"></label>
+    <label>Gains de parrainage<input type="checkbox" data-f="bonus" onchange="majFiltre(this)"></label>
+  </div>
+  <h2 style="--n:4">Historique</h2>
+  <div class="carte" style="--n:4"><p class="petit" style="margin-bottom:8px">Efface vos activités de la liste (portefeuille). Vos soldes et vos tickets ne sont pas touchés.</p><button class="btn clair" style="margin-top:0" onclick="supprimerToutesActivites()">Supprimer toutes mes activités</button></div>
+  <h2 style="--n:5">Changer le code secret</h2>
+  <div class="carte" style="--n:5"><p class="petit" style="margin-bottom:8px">Votre code secret est composé de 4 chiffres.</p><button class="btn clair" style="margin-top:0" onclick="changerCode()">Changer mon code</button></div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section class="ecran" id="s-chat">
+  <div class="entete" style="--n:0"><button class="retour" onclick="retour()" aria-label="Retour"><svg class="i"><use href="#i-retour"/></svg></button><div class="g"><h1>Chat</h1><div class="petit">Nous vous répondons ici.</div></div></div>
+  <div class="chat-fil" id="chat-fil" style="--n:1"></div>
+  <form class="chat-saisie" style="--n:2" onsubmit="return envoyerMessage(event)">
+    <input id="chat-txt" maxlength="1000" placeholder="Écrivez votre message…" autocomplete="off">
+    <button class="env" aria-label="Envoyer"><svg class="i"><use href="#i-envoyer"/></svg></button>
+  </form>
+</section>
+
+<div class="panier" id="panier"><span id="pan-txt"></span><button onclick="ouvrirChariot()">Voir le chariot</button></div>
+
+<nav class="nav" id="nav" style="display:none;--i:0">
+  <button data-s="s-accueil" class="on" onclick="navTo('s-accueil')"><svg class="i"><use href="#i-accueil"/></svg><span>Accueil</span></button>
+  <button data-s="s-tickets" onclick="navTo('s-tickets')"><svg class="i"><use href="#i-ticket"/></svg><span>Tickets</span><i class="badge" id="badge-tk">0</i></button>
+  <button data-s="s-portefeuille" onclick="navTo('s-portefeuille')"><svg class="i"><use href="#i-wallet"/></svg><span>Portefeuille</span></button>
+  <button data-s="s-profil" onclick="navTo('s-profil')"><svg class="i"><use href="#i-user"/></svg><span>Profil</span></button>
+</nav>
+
+
+<!-- ============ FENÊTRES (on peut les fermer en touchant à côté) ============ -->
+<div class="modal" id="m-gratter"><div class="feuille">
+  <h2 id="g-titre"></h2>
+  <div class="grattage" id="g-zone"><div class="resultat" id="g-res"></div><canvas id="g-cv"></canvas></div>
+  <div class="regle"><span class="petit">Taille de la gomme</span><input type="range" id="g-taille" min="20" max="100" value="55" aria-label="Taille de la gomme"></div>
+  <p class="aide" id="g-aide">Posez le doigt sur la carte et frottez.</p>
+  <button class="btn" id="g-suivant" style="display:none" onclick="suivant()">Ticket suivant</button>
+  <button class="btn clair" onclick="fermerGratter()">Fermer</button>
+</div></div>
+
+<div class="modal" id="m-chariot"><div class="feuille">
+  <h2>Chariot <button class="vider" id="btn-vider" onclick="viderChariot()"><svg class="i"><use href="#i-poubelle"/></svg><span>Tout vider</span></button></h2>
+  <div id="lignes-chariot"></div>
+  <div class="total-pay" id="pay-total"></div>
+  <p class="petit" id="pay-info" style="text-align:center"></p>
+  <button class="btn" id="pay-solde" onclick="payerAvecSolde(this)">Payer avec mon solde</button>
+  <button class="btn" id="pay-recharger" style="display:none" onclick="rechargerManque()">Recharger</button>
+  <button class="btn clair" onclick="fermer('m-chariot')">Continuer mes achats</button>
+</div></div>
+
+<div class="modal" id="m-depot"><div class="feuille">
+  <h2>Recharger mon solde</h2>
+  <p class="petit" style="margin-bottom:4px">Choisissez le montant de votre recharge.</p>
+  <div class="paliers" id="paliers"></div>
+  <button class="btn" id="btn-depot" disabled onclick="deposer(this)">Continuer vers le paiement</button>
+  <button class="btn clair" onclick="fermer('m-depot')">Annuler</button>
+</div></div>
+
+<!-- Fenêtre bleue de paiement (cadre intégré ; fenêtre surgissante en secours) -->
+<div class="modal" id="m-paiement"><div class="feuille pay-feuille">
+  <div class="pay-tete"><img src="images/logo.svg" alt=""><div><b>Paiement sécurisé</b><span id="pay-montant"></span></div></div>
+  <div class="pay-etapes">
+    <div class="pe fait" id="pe-1"><i>1</i><span>Montant</span></div><em></em>
+    <div class="pe actif" id="pe-2"><i>2</i><span>Paiement</span></div><em></em>
+    <div class="pe" id="pe-3"><i>3</i><span>Confirmation</span></div>
+  </div>
+  <div class="pay-cadre" id="pay-cadre"><div class="pay-attente"><div class="pts-bleus"><i></i><i></i><i></i></div><span>Chargement du paiement…</span></div></div>
+  <p class="petit pay-aide" id="pay-aide" style="display:none">Le paiement ne s'affiche pas ?</p>
+  <button class="btn clair" id="pay-popup" style="display:none" onclick="ouvrirPopupPaiement()">Ouvrir la fenêtre de paiement</button>
+  <button class="btn clair" onclick="annulerPaiement()">Annuler</button>
+</div></div>
+
+<!-- Synchronisation du solde après paiement -->
+<div id="sync"><div class="sync-boite"><div class="pts-bleus"><i></i><i></i><i></i></div><b id="sync-titre">Synchronisation de votre solde…</b><span id="sync-sous">Merci de patienter quelques instants.</span></div></div>
+<div class="modal" id="m-recharge-ok"><div class="feuille" style="text-align:center">
+  <div class="ok-rond"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 style="justify-content:center" id="ok-titre"></h2><p class="texte-long" id="ok-texte"></p>
+  <button class="btn" onclick="fermer('m-recharge-ok')">Parfait</button>
+</div></div>
+<div class="modal" id="m-retrait"><div class="feuille">
+  <h2>Retirer mes gains</h2>
+  <div class="dispo" id="r-dispo"></div>
+  <label>Numéro Orange Money</label><div class="tel"><span class="pref">🇧🇫 +226</span><input id="r-tel" inputmode="numeric" maxlength="11" placeholder="70 00 00 00" autocomplete="off" required></div>
+  <label>Nom du titulaire (comme sur Orange Money)</label><input id="r-nom">
+  <label>Prénom du titulaire</label><input id="r-pre">
+  <label>Montant (FCFA)</label><input id="r-mt" type="number" inputmode="numeric" step="100" oninput="resumeRetrait()">
+  <p class="petit" style="margin-top:-6px">Maximum par jour : <b><span class="js-plafond">25 000</span> FCFA</b></p>
+  <p class="petit" id="r-resume" style="min-height:1.3em"></p>
+  <div class="erreur" id="r-err"></div>
+  <button class="btn" onclick="retirer(this)">Envoyer la demande</button>
+  <button class="btn clair" onclick="fermer('m-retrait')">Annuler</button>
+</div></div>
+
+<div class="modal" id="m-username"><div class="feuille">
+  <h2>Choisissez votre nom d'utilisateur</h2>
+  <p class="petit">Il est unique, ne pourra plus être modifié, et sert de lien de parrainage pour inviter vos amis.</p>
+  <label>Nom d'utilisateur</label><input id="u-user" maxlength="20" autocapitalize="none" autocomplete="off" oninput="verifUser2()" placeholder="ex : aminata_22">
+  <div class="etat-user" id="u-user-etat"></div>
+  <button class="btn" onclick="validerUsername(this)">Valider</button>
+</div></div>
+
+<div class="modal" id="m-notifs"><div class="feuille">
+  <div class="tete-act"><h2>Notifications</h2><button class="lien-petit" id="btn-notif-sel" onclick="modeSelectionNotifs(true)">Supprimer l'historique</button></div>
+  <div class="barre-sel" id="barre-sel" style="display:none"><label><input type="checkbox" id="notif-tout" onchange="toutSelectionnerNotifs(this.checked)"> Tout sélectionner</label><button class="supp" id="btn-notif-supp" onclick="supprimerNotifs()">Supprimer (0)</button><button class="lien-petit" onclick="modeSelectionNotifs(false)">Annuler</button></div>
+  <div id="liste-notifs"></div>
+  <p class="vide" id="notif-vide">Aucune notification pour le moment.</p>
+  <button class="btn clair" onclick="fermer('m-notifs')">Fermer</button>
+</div></div>
+
+<div class="modal" id="m-cgu"><div class="feuille">
+  <h2>Conditions d'utilisation</h2>
+  <div class="texte-long">
+    <p>1. CASHPLAY est réservé aux personnes âgées de 18 ans ou plus.</p>
+    <p>2. Un compte par personne. Les informations fournies doivent être exactes. Le nom d'utilisateur est unique et ne peut pas être modifié.</p>
+    <p>3. Les tickets achetés ne sont ni remboursables ni échangeables. Chaque ticket est tiré au hasard : le résultat ne dépend ni du joueur, ni de son solde, ni de l'ordre d'achat.</p>
+    <p>4. Les gains ne sont jamais garantis.</p>
+    <p>5. Parrainage : lorsqu'un ami inscrit avec votre lien effectue un retrait validé, vous recevez <span class="js-pct">0,5</span> % du montant retiré (dans la limite d'un plafond par filleul), ajouté à vos gains lors de votre prochain retrait. Les comptes multiples sont interdits.</p>
+    <p>6. Les recharges se font par montants fixes, à partir de <span class="js-depot-min">700</span> FCFA. Seuls les gains peuvent être retirés, uniquement par Orange Money, au nom du titulaire du compte, après une première recharge. Un numéro Orange Money ne peut servir qu'à un seul compte. Plafond de retrait : <span class="js-plafond">25 000</span> FCFA par jour. Retrait minimum : <span class="js-retrait-min">700</span> FCFA. Des frais de traitement de <span class="js-frais">5</span> % s'appliquent aux retraits. Vérification sous 24 à 72 h.</p>
+    <p>7. Tout abus, fraude ou compte multiple entraîne la suspension du compte.</p>
+  </div>
+  <button class="btn" onclick="fermer('m-cgu')">J'ai compris</button>
+</div></div>
+
+<div class="modal" id="m-parrainage"><div class="feuille">
+  <h2>Mon parrainage</h2>
+  <p class="petit">Partagez votre lien : chaque ami qui s'inscrit avec ce lien devient votre filleul. Il devient « actif » après sa première recharge. À chaque retrait validé d'un filleul, vous gagnez <b><span class="js-pct">0,5</span> %</b> du montant retiré.</p>
+  <div class="stats">
+    <div class="stat"><b class="js-f-total">0</b><span>Amis parrainés</span></div>
+    <div class="stat"><b class="js-f-actifs">0</b><span>Amis actifs</span></div>
+    <div class="stat"><b class="js-f-bonus">0 FCFA</b><span>Commissions gagnées</span></div>
+    <div class="stat"><b class="js-bonus">0 FCFA</b><span>À recevoir au prochain retrait</span></div>
+  </div>
+    <div class="lien"><span class="js-lien" style="flex:1"></span></div>
+  <div class="code"><button class="long" onclick="copierLien()"><svg class="i"><use href="#i-copie"/></svg><span>Copier le lien</span></button><button onclick="partager()" aria-label="Partager"><svg class="i"><use href="#i-partage"/></svg></button></div>
+  <h2>Mes filleuls</h2>
+  <div id="liste-fil"></div><p class="vide" id="fil-vide">Partagez votre lien pour inviter vos premiers amis.</p>
+  <button class="btn clair" onclick="fermer('m-parrainage')">Fermer</button>
+</div></div>
+
+<div class="modal" id="m-or-conditions"><div class="feuille or-feuille">
+  <h2>Pour accéder au TICKET OR</h2>
+  <div class="or-cond grand">
+    <div class="cd" id="cm-fil"><i></i><span>Parrainer <em class="dyn js-or-fil">30</em> personnes</span><em id="cm-fil-v"></em></div>
+    <div class="cd" id="cm-dep"><i></i><span>Cumuler <em class="dyn js-or-rec">3 000</em> FCFA de recharges</span><em id="cm-dep-v"></em></div>
+    <div class="cd" id="cm-sem"><i></i><span>Recharger au moins <em class="dyn js-depot-min">700</em> FCFA chaque semaine pour garder l'accès</span><em></em></div>
+  </div>
+  <button class="btn or-btn" onclick="fermer('m-or-conditions')">Compris</button>
+</div></div>
+
+<div class="modal" id="m-or-info"><div class="feuille or-feuille">
+  <h2 id="or-info-titre"></h2><p class="texte-long" id="or-info-texte"></p>
+  <button class="btn or-btn" onclick="fermer('m-or-info')">Compris</button>
+</div></div>
+
+<div class="modal" id="m-wa-invite"><div class="feuille" style="text-align:center">
+  <svg class="wa3d-gros" viewBox="0 0 64 64"><use href="#i-wa3d"/></svg>
+  <h2 style="justify-content:center">La chaîne WhatsApp vient d'ouvrir !</h2>
+  <p class="texte-long">La chaîne officielle de CASHPLAY est ouverte : c'est là que sont publiés les codes du <b>TICKET OR</b>, votre bonus du lundi et du vendredi. Rejoignez-la vite pour ne rien rater.</p>
+  <a class="wa-lien" id="wa-invite-lien" href="#" target="_blank" rel="noopener noreferrer" onclick="rejoindreInviteWA(event)"></a>
+  <button class="btn wa-go" onclick="rejoindreInviteWA()">Rejoindre la chaîne</button>
+  <button class="btn clair" onclick="plusTardWA()">Plus tard</button>
+</div></div>
+
+<div class="modal" id="m-sanction"><div class="feuille">
+  <h2 id="sanc-titre"></h2><p class="texte-long" id="sanc-txt"></p>
+  <button class="btn" onclick="fermer('m-sanction');ouvrirChat()">Contacter le support</button>
+  <button class="btn clair" onclick="fermer('m-sanction')">Fermer</button>
+</div></div>
+
+<div class="modal" id="m-opps"><div class="feuille">
+  <h2>Opportunités</h2>
+  <p class="petit" style="margin-bottom:12px">Tout ce que CASHPLAY vous offre en plus.</p>
+  <div class="opps">
+    <div class="opp"><span class="opp-i"><svg class="i"><use href="#i-amis"/></svg></span><div><b>Parrainage</b><p>Chaque fois qu'un ami inscrit avec votre lien retire ses gains, vous recevez <em class="dyn js-pct">0,5</em> % du montant retiré.</p></div></div>
+    <div class="opp"><span class="opp-i"><svg class="i"><use href="#i-cadeau"/></svg></span><div><b>Tickets de bienvenue <em class="bientot" id="opp-bienv-off">Suspendu</em></b><p><em class="dyn js-bienv-nb">2</em> tickets offerts dès l'inscription.</p></div></div>
+    <div class="opp"><span class="opp-i"><svg class="i"><use href="#i-etoile"/></svg></span><div><b>TICKET OR <em class="bientot" id="opp-or-bientot">Bientôt</em></b><p>Parrainez <em class="dyn js-or-fil">30</em> personnes, cumulez <em class="dyn js-or-rec">3 000</em> FCFA de recharges, puis rechargez au moins <em class="dyn js-depot-min">700</em> FCFA chaque semaine : un ticket exclusif vous attend chaque lundi et vendredi.</p></div></div>
+    <div class="opp"><span class="opp-i wa3"><svg viewBox="0 0 64 64"><use href="#i-wa3d"/></svg></span><div><b>Codes de la chaîne</b><p>Chaque lundi et vendredi, un code est publié sur notre chaîne WhatsApp.</p></div></div>
+  </div>
+  <div class="wa" id="wa"><div class="wa-logo"><svg viewBox="0 0 64 64"><use href="#i-wa3d"/></svg></div><div class="wa-g"><b>Rejoindre la chaîne WhatsApp de CASHPLAY</b><span>Codes, nouveautés et bonus en avant-première.</span></div><button class="wa-btn" id="wa-btn" onclick="rejoindreWA(this)">Rejoindre la chaîne</button><div class="wa-voile" id="wa-voile"><svg class="i"><use href="#i-cadenas"/></svg><span>Bientôt disponible</span></div></div>
+  <button class="btn clair" onclick="fermer('m-opps')">Fermer</button>
+</div></div>
+
+<div class="modal" id="m-historique"><div class="feuille">
+  <h2>Historique complet</h2>
+  <div id="activites-tout"></div>
+  <p class="vide" id="hist-vide">Aucune activité.</p>
+  <button class="btn clair" onclick="fermer('m-historique')">Fermer</button>
+</div></div>
+
+<div class="menu-act" id="menu-act"><button onclick="supprimerActivite()"><svg class="i"><use href="#i-poubelle"/></svg>Supprimer</button></div>
+
+<div class="modal" id="m-install"><div class="feuille">
+  <h2>Installer sur Android</h2>
+  <div class="etapes">
+    <div class="etape"><span class="n">1</span><div><b>Ouvrez le menu ⋮</b><span class="petit">En haut à droite de Chrome.</span></div></div>
+    <div class="etape"><span class="n">2</span><div><b>Touchez « Installer l'application »</b><span class="petit">ou « Ajouter à l'écran d'accueil ».</span></div></div>
+    <div class="etape"><span class="n">3</span><div><b>Confirmez</b><span class="petit">CASHPLAY apparaît sur votre écran d'accueil.</span></div></div>
+  </div>
+  <button class="btn" style="margin-top:16px" onclick="fermer('m-install')">J'ai compris</button>
+</div></div>
+
+<div class="modal" id="m-ios"><div class="feuille">
+  <h2>Installer sur iPhone</h2>
+  <div class="etapes">
+    <div class="etape"><span class="n">1</span><div><b>Ouvrez le site dans Safari</b><span class="petit">L'installation ne fonctionne pas depuis un autre navigateur.</span></div></div>
+    <div class="etape"><span class="n">2</span><div><b>Touchez le bouton Partager</b><span class="petit">Le carré avec une flèche vers le haut.</span></div></div>
+    <div class="etape"><span class="n">3</span><div><b>« Sur l'écran d'accueil »</b><span class="petit">Puis touchez Ajouter.</span></div></div>
+  </div>
+  <button class="btn" style="margin-top:16px" onclick="fermer('m-ios')">J'ai compris</button>
+</div></div>
+
+<!-- ============ MODÈLES D'AFFICHAGE ============ -->
+<template id="tpl-boutique">
+  <div class="tk" data-t="{{t}}"><div class="tk-g"><div class="tk-h"><span>{{label}}</span></div><b class="prix">{{prix}}</b><p class="tk-nom">{{nom}}</p></div>
+    <div class="pas"><button class="{{mcl}}" onclick="moins({{p}})" aria-label="Retirer"><svg class="i"><use href="#i-moins"/></svg></button><span>{{qte}}</span><button onclick="ajouter({{p}})" aria-label="Ajouter"><svg class="i"><use href="#i-plus"/></svg></button></div></div>
+</template>
+<template id="tpl-possede">
+  <div class="tk pos {{classe}}" data-t="{{t}}" onclick="gratter('{{id}}')"><div class="tk-g"><div class="tk-h"><span>{{label}}</span></div><b class="prix">{{prix}}</b><p class="tk-nom">{{nom}}</p></div><span class="gratter">{{bouton}}</span></div>
+</template>
+<template id="tpl-ligne-chariot">
+  <div class="lc"><div class="lc-g"><b>{{prix}}</b><span class="petit">× {{qte}} = {{sous}}</span></div>
+    <div class="pas mini"><button onclick="moins({{p}})" aria-label="Retirer"><svg class="i"><use href="#i-moins"/></svg></button><span>{{qte}}</span><button onclick="ajouter({{p}})" aria-label="Ajouter"><svg class="i"><use href="#i-plus"/></svg></button></div>
+    <button class="poubelle" onclick="retirerLigne({{p}})" aria-label="Supprimer"><svg class="i"><use href="#i-poubelle"/></svg></button></div>
+</template>
+<template id="tpl-activite">
+  <div class="ligne"><div class="ico"><svg class="i"><use href="#i-{{icone}}"/></svg></div><div class="g"><b>{{libelle}}</b><div class="petit">{{quand}}</div>{{detail}}</div><div class="d"><b>{{montant}}</b><div class="{{classe}}">{{etat}}</div></div><button class="trois" onclick="menuActivite('{{id}}',this,event)" aria-label="Options"><i></i><i></i><i></i></button></div>
+</template>
+<template id="tpl-notif"><div class="notif-l"><input type="checkbox" class="coche" data-id="{{id}}" onchange="majSelectionNotifs()"><div class="notif" {{attr}}>{{texte}}<div class="petit">{{quand}}</div></div></div></template>
+<template id="tpl-gagnant"><span class="chip-g"><b>{{nom}}</b> a gagné <i>{{montant}}</i></span></template>
+<template id="tpl-filleul">
+  <div class="gagnant"><div class="avatar">?</div><div class="g"><b>Ami n° {{n}}</b><span class="petit">Inscrit {{quand}}</span></div><span class="pastille {{classe}}">{{etat}}</span></div>
+</template>
+<template id="tpl-bulle"><div class="bulle-c {{cote}}"><div>{{texte}}</div><span>{{quand}}</span></div></template>
+<template id="tpl-gain"><div>Bravo !<small>Vous gagnez</small><span class="gros">{{montant}}</span>🎉</div></template>
+<template id="tpl-recup"><div>Vous récupérez<span class="gros">{{montant}}</span></div></template>
+<template id="tpl-perdu"><div>Perdu<div style="font-size:1rem;font-weight:500;margin-top:6px">Retentez votre chance !</div></div></template>
+
+<!-- ============ MESSAGES (erreurs, notifications, libellés) — {x} = valeur insérée par le code ============ -->
+<div id="textes" hidden>
+  <p data-k="devise">FCFA</p>
+  <p data-k="solde_cache">•••• FCFA</p>
+  <p data-k="masque">••••</p>
+  <p data-k="licence_avec">Licence n° {n} · 18+</p>
+  <p data-k="licence_sans">18+</p>
+  <p data-k="salut_jour">Bonjour</p>
+  <p data-k="salut_soir">Bonsoir</p>
+  <p data-k="err_age">Inscription réservée aux personnes de 18 ans ou plus.</p>
+  <p data-k="err_tel">Numéro invalide (8 chiffres).</p>
+  <p data-k="err_existe">Ce numéro a déjà un compte.</p>
+  <p data-k="err_cgu">Vous devez accepter les conditions d'utilisation.</p>
+  <p data-k="pin_entrez">Entrez votre code secret</p>
+  <p data-k="pin_creer">Créez votre code secret</p>
+  <p data-k="pin_creer_sous">4 chiffres faciles à retenir</p>
+  <p data-k="pin_confirmer">Confirmez votre code secret</p>
+  <p data-k="pin_connecter">Se connecter</p>
+  <p data-k="pin_continuer">Continuer</p>
+  <p data-k="pin_creer_compte">Créer mon compte</p>
+  <p data-k="pin_diff">Les deux codes sont différents. Recommencez.</p>
+  <p data-k="pin_faible">Code trop simple : évitez 1234 ou 0000.</p>
+  <p data-k="tk_nom_0">Éclair</p><p data-k="tk_nom_1">Étoile</p><p data-k="tk_nom_2">Royal</p><p data-k="tk_nom_3">Diamant</p><p data-k="tk_nom_4">Légende</p>
+  <p data-k="e_PLAFOND_JOUR">Plafond de retrait journalier atteint. Réessayez demain.</p>
+  <p data-k="err_login">Numéro ou code incorrect.</p>
+  <p data-k="err_config">Service momentanément indisponible. Réessayez dans quelques instants.</p>
+  <p data-k="err_reseau">Connexion impossible. Vérifiez votre internet et réessayez.</p>
+  <p data-k="err_inscription">Inscription impossible : ce nom d'utilisateur ou ce numéro est déjà utilisé.</p>
+  <p data-k="user_court">3 à 20 caractères : lettres, chiffres ou _</p>
+  <p data-k="user_libre">✓ Disponible</p>
+  <p data-k="user_pris">✗ Déjà occupé</p>
+  <p data-k="tel_invalide">Numéro invalide</p>
+  <p data-k="tel_ok">Numéro modifié</p>
+  <p data-k="panier_txt">{n} ticket(s) · {m}</p>
+  <p data-k="achat_ok">Achat réussi ✔</p>
+  <p data-k="cart_manque">Il vous manque {m} pour finaliser cet achat.</p>
+  <p data-k="depot_min">Montant minimum : {m}</p>
+  <p data-k="depot_retour">Paiement en cours de vérification : votre solde sera mis à jour dans quelques instants.</p>
+  <p data-k="cart_vide">Votre chariot est vide.</p>
+  <p data-k="paiement_indispo">Le paiement en ligne sera bientôt disponible. Réessayez plus tard.</p>
+  <p data-k="ret_tel">Numéro Orange Money invalide.</p>
+  <p data-k="ret_nom">Nom et prénom obligatoires.</p>
+  <p data-k="ret_min">Retrait minimum : {m}</p>
+  <p data-k="ret_ok">Demande envoyée</p>
+  <p data-k="ret_dispo">Gains disponibles : {m}</p>
+  <p data-k="ret_resume">Frais de traitement : {f} · Total débité : {t}</p>
+  <p data-k="ret_gains">Vous pouvez retirer uniquement vos gains (disponible : {m}).</p>
+  <p data-k="ret_frais">Solde insuffisant : des frais de {pct} % s'appliquent aux retraits. Maximum retirable : {m}.</p>
+  <p data-k="grat_titre">Ticket de {m}</p>
+  <p data-k="tk_max">Jusqu'à {m}</p>
+  <p data-k="tk_mult">×10</p>
+  <p data-k="tk_label">TICKET</p>
+  <p data-k="tk_gratuit">GRATUIT</p>
+  <p data-k="tk_gratter">Gratter</p>
+  <p data-k="copie_ok">Lien copié ✔</p>
+  <p data-k="fil_actif">Actif</p>
+  <p data-k="fil_attente">Pas encore actif</p>
+  <p data-k="partage_msg">Rejoins-moi sur CASHPLAY, l'application de tickets à gratter ! Inscris-toi avec mon lien : {lien}</p>
+  <p data-k="lib_achat">Achat de ticket</p>
+  <p data-k="lib_retrait">Retrait effectué</p>
+  <p data-k="lib_demande">Demande de retrait</p>
+  <p data-k="lib_gain">Ticket gratté</p>
+  <p data-k="lib_depot">Recharge de solde</p>
+  <p data-k="lib_ajustement">Ajustement du solde</p>
+  <p data-k="etat_ok">Réussie</p>
+  <p data-k="etat_attente">En attente</p>
+  <p data-k="etat_refuse">Refusée</p>
+  <p data-k="motif_NOM">le nom indiqué ne correspond pas au titulaire du compte Orange Money</p>
+  <p data-k="motif_NUMERO">le numéro indiqué n'est pas un numéro Orange Money</p>
+  <p data-k="motif_ERREUR">une erreur a été détectée dans vos informations : vous pouvez refaire une demande</p>
+  <p data-k="motif_AUTRE">vos informations n'ont pas pu être vérifiées</p>
+  <p data-k="ilya_now">à l'instant</p>
+  <p data-k="ilya_min">il y a {n} min</p>
+  <p data-k="ilya_h">il y a {n} h</p>
+  <p data-k="ilya_j">il y a {n} j</p>
+  <p data-k="notif_bienvenue">Bienvenue sur CASHPLAY ! Vos tickets offerts vous attendent.</p>
+  <p data-k="notif_achat">Vous avez acheté {n} ticket(s) pour {m}. Grattez-les dès maintenant !</p>
+  <p data-k="notif_depot">Votre recharge de {m} a été validée ✔</p>
+  <p data-k="notif_gain">Bravo ! Vous avez gagné {m} avec un ticket de {prix}.</p>
+  <p data-k="notif_perdu">Ticket de {prix} sans gain. Retentez votre chance !</p>
+  <p data-k="notif_ticket_offert">Vous avez reçu {n} ticket(s) de {prix}. Bonne chance !</p>
+  <p data-k="notif_retrait_demande">Demande de retrait de {m} reçue pour {pre} {nom} ({tel}). Vérification sous 24 à 72 h.</p>
+  <p data-k="notif_retrait_paye">Votre retrait de {m} a été envoyé sur votre compte Orange Money.</p>
+  <p data-k="notif_retrait_refuse">Votre demande de retrait de {m} n'a pas pu aboutir : {motif}. Le montant a été remis sur votre solde.</p>
+  <p data-k="notif_libre">{texte}</p>
+  <p data-k="chat_vide">Posez votre question, nous vous répondons dès que possible.</p>
+  <p data-k="e_NON_CONNECTE">Veuillez vous reconnecter.</p>
+  <p data-k="e_PANIER_INVALIDE">Panier invalide.</p>
+  <p data-k="e_SOLDE_INSUFFISANT">Solde insuffisant.</p>
+  <p data-k="e_TICKET_INTROUVABLE">Ticket introuvable.</p>
+  <p data-k="e_RETRAIT_MIN">Montant de retrait trop bas.</p>
+  <p data-k="e_NOM_REQUIS">Nom et prénom obligatoires.</p>
+  <p data-k="e_TEL_INVALIDE">Numéro invalide.</p>
+  <p data-k="e_TEL_UTILISE">Numéro déjà utilisé.</p>
+  <p data-k="e_AGE_MINIMUM_18">Inscription réservée aux personnes de 18 ans ou plus.</p>
+  <p data-k="e_GAINS_INSUFFISANTS">Vous pouvez retirer uniquement vos gains.</p>
+  <p data-k="e_FRAIS_INSUFFISANTS">Solde insuffisant : des frais de retrait s'appliquent.</p>
+  <p data-k="e_RETRAIT_EN_COURS">Vous avez déjà une demande de retrait en cours.</p>
+  <p data-k="e_USERNAME_PRIS">Ce nom d'utilisateur est déjà occupé.</p>
+  <p data-k="e_USERNAME_INVALIDE">Nom d'utilisateur invalide (3 à 20 caractères : lettres, chiffres ou _).</p>
+  <p data-k="e_USERNAME_DEJA_DEFINI">Votre nom d'utilisateur est déjà défini.</p>
+  <p data-k="e_TROP_DE_MESSAGES">Trop de messages envoyés : patientez quelques minutes.</p>
+  <p data-k="e_MESSAGE_INVALIDE">Message invalide.</p>
+  <p data-k="e_INCONNUE">Une erreur est survenue. Réessayez dans un instant.</p>
+  <p data-k="diag_source">Source :</p>
+  <p data-k="diag_url">Adresse du serveur :</p>
+  <p data-k="diag_cle">Clé (début, longueur) :</p>
+  <p data-k="diag_rep">Réponse :</p>
+  <p data-k="diag_echec">Échec :</p>
+  <p data-k="notif_filleul">Un ami vient de s'inscrire avec votre lien.</p>
+  <p data-k="notif_message">Vous avez un nouveau message de l'équipe CASHPLAY.</p>
+  <p data-k="notif_or_debloque">Félicitations ! Vous avez maintenant accès au TICKET OR.</p>
+  <p data-k="notif_solde_ajuste">Votre solde a été mis à jour par l'équipe CASHPLAY.</p>
+  <p data-k="e_DEPOT_REQUIS">Effectuez d'abord une recharge pour pouvoir retirer vos gains.</p>
+  <p data-k="e_CODE_INCORRECT">Code incorrect.</p>
+  <p data-k="e_OR_INDISPONIBLE">Cette fonctionnalité n'est pas encore disponible et sera bientôt débloquée.</p>
+  <p data-k="or_ajoute">Ticket OR ajouté à vos tickets ✨</p>
+  <p data-k="or_sanction_titre">Ticket non disponible</p>
+  <p data-k="or_sanction_txt">Le code est correct, mais vous ne pouvez pas récupérer ce ticket : une semaine s'est écoulée sans recharge d'au moins 700 FCFA. Votre accès reviendra à la fin du compte à rebours.</p>
+  <p data-k="or_perdu_titre">Accès terminé</p>
+  <p data-k="or_perdu_txt">Vous n'avez plus accès au TICKET OR.</p>
+  <p data-k="or_deja_titre">Déjà utilisé</p>
+  <p data-k="or_deja_txt">Vous avez déjà récupéré le ticket de ce code. Rendez-vous au prochain code !</p>
+  <p data-k="tk_or">TICKET OR</p>
+  <p data-k="tk_or_sous">Gain surprise</p>
+  <p data-k="wa_indispo">Cette option sera bientôt disponible.</p>
+  <p data-k="pay_montant">Recharge de {m}</p>
+  <p data-k="sync_titre">Synchronisation de votre solde…</p>
+  <p data-k="sync_sous">Merci de patienter quelques instants.</p>
+  <p data-k="recharge_ok_titre">Recharge confirmée ✔</p>
+  <p data-k="recharge_ok_txt">{m} ont été ajoutés à votre solde.</p>
+  <p data-k="recharge_attente_titre">Paiement en cours de vérification</p>
+  <p data-k="recharge_attente_txt">Votre solde sera mis à jour automatiquement dès que le paiement sera confirmé.</p>
+  <p data-k="e_PAIEMENT">Le paiement n'a pas pu démarrer. Réessayez dans un instant.</p>
+  <p data-k="e_MONTANT">Montant invalide.</p>
+  <p data-k="pay_redirection">Redirection vers le paiement sécurisé…</p>
+  <p data-k="e_OR_JOUR">Le TICKET OR n'est disponible que le lundi et le vendredi.</p>
+  <p data-k="e_CODE_EXPIRE">Ce code a expiré (valable 24 h seulement). Attendez le prochain code sur la chaîne.</p>
+  <p data-k="pin_ancien">Entrez votre ancien code</p>
+  <p data-k="pin_ancien_sous">Votre code passe à 4 chiffres : entrez d'abord l'ancien (6 chiffres).</p>
+  <p data-k="pin_nouveau">Créez votre nouveau code</p>
+  <p data-k="pin_actuel">Entrez votre code actuel</p>
+  <p data-k="pin_valider">Valider</p>
+  <p data-k="pin_incorrect">Code incorrect.</p>
+  <p data-k="pin_identique">Choisissez un code différent de l'actuel.</p>
+  <p data-k="pin_change_ok">Code modifié ✔</p>
+  <p data-k="pin_migration">Votre code secret passe à 4 chiffres : reconnectez-vous pour le mettre à jour.</p>
+  <p data-k="tk_indispo">Ce ticket est temporairement indisponible.</p>
+  <p data-k="palier_indispo">Ce montant de recharge est temporairement indisponible.</p>
+  <p data-k="palier_choisir">Choisissez un montant de recharge.</p>
+  <p data-k="retraits_fermes">Les retraits ouvriront très bientôt pour tous les joueurs.</p>
+  <p data-k="maint_defaut">CASHPLAY est en maintenance. Nous revenons très vite.</p>
+  <p data-k="sanc_susp_titre">Compte suspendu</p>
+  <p data-k="sanc_ban_titre">Compte banni</p>
+  <p data-k="sanc_motif">Motif : {motif}</p>
+  <p data-k="sanc_fin">Jusqu'au {date}.</p>
+  <p data-k="notif_bienvenue_simple">Bienvenue sur CASHPLAY !</p>
+  <p data-k="notif_commission">Un de vos filleuls a retiré ses gains : vous gagnez {m} de commission.</p>
+  <p data-k="notif_compte_sanction">Votre compte est {statut}. Motif : {motif}</p>
+  <p data-k="notif_compte_retabli">Votre compte est de nouveau actif.</p>
+  <p data-k="notif_pin_reset">Votre code secret a été réinitialisé par l'équipe CASHPLAY. Vous pouvez le modifier dans Paramètres.</p>
+  <p data-k="e_TICKET_INDISPONIBLE">Ce ticket est temporairement indisponible.</p>
+  <p data-k="e_PALIER_INDISPONIBLE">Ce montant de recharge est temporairement indisponible.</p>
+  <p data-k="e_RETRAITS_FERMES">Les retraits ouvriront très bientôt pour tous les joueurs.</p>
+  <p data-k="e_OM_DEJA_UTILISE">Ce numéro Orange Money est déjà associé à un autre compte.</p>
+  <p data-k="e_COMPTE_SUSPENDU">Votre compte est suspendu. Contactez le support depuis le Chat.</p>
+  <p data-k="e_COMPTE_BANNI">Votre compte a été banni.</p>
+  <p data-k="e_MAINTENANCE">CASHPLAY est en maintenance. Réessayez dans quelques instants.</p>
+  <p data-k="supprimer_n">Supprimer ({n})</p>
+  <p data-k="txt_voir_solde">Voir le solde</p>
+  <p data-k="txt_masquer_solde">Masquer le solde</p>
+  <p data-k="e_plafond">Le plafond de retrait par jour est de {max}. Il vous reste {reste} aujourd'hui.</p>
+  <p data-k="act_supprimee">Activité supprimée.</p>
+  <p data-k="notifs_supprimees">Notifications supprimées.</p>
+  <p data-k="confirm_toutes_act">Supprimer toutes vos activités de la liste ?</p>
+  <p data-k="hist_ok">Activités supprimées.</p>
+  <p data-k="fil_inscrit">le {d}</p>
+  <p data-k="e_TROP_DE_DEMANDES">Trop de tentatives : patientez quelques minutes.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="pin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
